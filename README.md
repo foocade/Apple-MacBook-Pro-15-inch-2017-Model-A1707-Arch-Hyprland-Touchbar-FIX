@@ -12,33 +12,60 @@ Prerequisites
 
 File map
 File 	Destination
+
 t1bridge.conf 	/etc/mkinitcpio.conf.d/t1bridge.conf (then mkinitcpio -P)
+
 modprobe-t1bridge.conf 	/usr/lib/modprobe.d/t1bridge.conf (package-provided reference)
+
 99-zz-t1bridge-touchbar.rules 	/usr/lib/udev/rules.d/99-zz-t1bridge-touchbar.rules
+
 t1-touchbar-override.conf 	~/.config/systemd/user/t1-touchbar.service.d/override.conf
+
 reload-touchbar.sh 	~/.config/hypr/scripts/reload-touchbar.sh (chmod +x)
+
 99-reload-touchbar.sudoers 	/etc/sudoers.d/99-reload-touchbar (chmod 0440)
+
 keybindings-snippet.lua 	append to ~/.config/hypr/conf/keybindings/default.lua
+
 Apply
 
+
 bootctl set-default arch-linux-lts.efi
+
 sudo install -m 644 t1bridge.conf /etc/mkinitcpio.conf.d/t1bridge.conf
+
 sudo mkinitcpio -P
+
 sudo install -m 644 99-zz-t1bridge-touchbar.rules /usr/lib/udev/rules.d/
+
 sudo udevadm control --reload && sudo udevadm trigger
+
 install -D -m 644 t1-touchbar-override.conf ~/.config/systemd/user/t1-touchbar.service.d/override.conf
+
 systemctl --user daemon-reload && systemctl --user restart t1-touchbar.service
+
 install -D -m 755 reload-touchbar.sh ~/.config/hypr/scripts/reload-touchbar.sh
+
 visudo -cf 99-reload-touchbar.sudoers   # after substituting <username> and <absolute-home>
+
 sudo install -m 440 99-reload-touchbar.sudoers /etc/sudoers.d/99-reload-touchbar
+
+
 
 Verify
 
+
+
 lsusb | grep 05ac:8600
+
 ls -l /dev/dri/touchbar
+
 systemctl is-active t1-touchbar-hw.service
+
 systemctl --user is-active t1-touchbar.service
+
 dkms status
+
 
 Note on sleep
 
