@@ -1,0 +1,267 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 5606 >>
+stream
+0.00 0.00 0.00 rg
+BT /F2 16 Tf 1 0 0 1 50.00 716.00 Tm (T1 Touch Bar on MacBookPro14,3 \(A1707\): Setup & Recovery) Tj ET
+0.35 0.35 0.35 rg
+BT /F1 11 Tf 1 0 0 1 50.00 700.00 Tm (Steps taken to bring up and keep the T1 Touch Bar working on Arch Linux + Hyprland) Tj ET
+0.35 0.35 0.35 rg
+BT /F3 8.0 Tf 1 0 0 1 50.00 686.00 Tm (Apple MacBook Pro 15-inch \(2017\), Model A1707 / MacBookPro14,3 - kernel 6.18.68-2-lts, Hyprland 0.57.2) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 656.00 Tm (Hardware context) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 656.00 m 562.0 656.00 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 636.00 Tm (- Exact model: Apple MacBook Pro 15-inch \(2017\), Model A1707; DMI product MacBookPro14,3, board) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 622.00 Tm (Mac-551B86E5744E2388, BIOS 529.140.2.0.0.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 608.00 Tm (- Built-in display: 2880x1800 @ 60 Hz, physical size 330 x 210 mm \(15.4-inch diagonal\), Apple Color) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 594.00 Tm (LCD \(eDP-1\).) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 580.00 Tm (- T1 iBridge enumerates on USB as 05ac:8600 Apple, Inc. iBridge \(uvcvideo, usbhid, appletbdrm,) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 566.00 Tm (apple_t1_ncm\).) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 552.00 Tm (- Touch Bar stack: T1Bridge config 2 \(host-rendered\). The Touch Bar appears as a DRM device exposed) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 538.00 Tm (at /dev/dri/touchbar \(symlink to card2\) and is driven by appletbdrm + t1bridge, NOT by the legacy) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 524.00 Tm (apple_ibridge / apple_touchbar drivers.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 510.00 Tm (- Key packages: t1bridge 0.1.12-1, t1bridge-dkms 0.1.12-1, dkms 3.5.1-1, acpi_call-dkms 1.2.2-3; DKMS) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 496.00 Tm (provides appletbdrm, t1_cfgsel, apple_t1_ncm for the LTS kernel.) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 466.00 Tm (Step 1: Use the LTS kernel with T1 DKMS modules) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 466.00 m 562.0 466.00 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 446.00 Tm (The T1 DKMS modules are built for the LTS kernel \(6.18.68-2-lts\), not the mainline kernel. Select the) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 432.00 Tm (LTS UKI as the default boot entry and load the config selector early in initramfs.) Tj ET
+0.995 0.995 0.995 rg 50 343.60 512.00 88.40 re f
+0.88 0.90 0.92 RG 0.4 w 50 343.60 512.00 88.40 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 416.20 Tm (bootctl set-default arch-linux-lts.efi) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 406.40 Tm () Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 396.60 Tm (# /etc/mkinitcpio.conf.d/t1bridge.conf) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 386.80 Tm (# Load the selector before the internal iBridge enumerates.) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 377.00 Tm (MODULES+=\(t1_cfgsel\)) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 367.20 Tm () Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 357.40 Tm (mkinitcpio -P) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 347.60 Tm (dkms status          # confirm modules built for the running kernel) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 307.60 Tm (Step 2: Block conflicting legacy Touch Bar drivers) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 307.60 m 562.0 307.60 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 287.60 Tm (T1Bridge owns the iBridge display configuration; legacy firmware-mode HID drivers conflict with it and) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 273.60 Tm (are neutralized with modprobe install stubs.) Tj ET
+0.995 0.995 0.995 rg 50 214.60 512.00 59.00 re f
+0.88 0.90 0.92 RG 0.4 w 50 214.60 512.00 59.00 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 257.80 Tm (# /usr/lib/modprobe.d/t1bridge.conf) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 248.00 Tm (install apple_ibridge  /usr/bin/true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 238.20 Tm (install apple_touchbar /usr/bin/true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 228.40 Tm (install apple_ib_tb    /usr/bin/true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 218.60 Tm (install apple_ib_als   /usr/bin/true) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 178.60 Tm (Step 3: Create the stable Touch Bar DRM node and hardware service) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 178.60 m 562.0 178.60 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 158.60 Tm (A udev rule isolates the Touch Bar DRM card onto its own seat, creates the stable /dev/dri/touchbar) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 144.60 Tm (symlink, and pulls in the hardware service. The package-provided t1-touchbar-hw.service runs) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 130.60 Tm (/usr/lib/t1bridge/t1-touchbar-hw as root:t1bridge, socket-activated, bound to dev-dri-touchbar.device.) Tj ET
+0.995 0.995 0.995 rg 50 61.80 512.00 68.80 re f
+0.88 0.90 0.92 RG 0.4 w 50 61.80 512.00 68.80 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 114.80 Tm (# /usr/lib/udev/rules.d/99-zz-t1bridge-touchbar.rules) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 105.00 Tm (ACTION=="add|change", SUBSYSTEM=="drm", KERNEL=="card[0-9]*", \\) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 95.20 Tm (  SUBSYSTEMS=="usb", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="8600", \\) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 85.40 Tm (  ENV{ID_SEAT}="seat-touchbar", TAG+="seat", TAG+="seat-touchbar", \\) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 75.60 Tm (  TAG-="master-of-seat", TAG-="uaccess", \\) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 65.80 Tm (  SYMLINK+="dri/touchbar", TAG+="systemd", \\) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612.00 792.00] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 5880 >>
+stream
+0.995 0.995 0.995 rg 50 697.60 512.00 39.40 re f
+0.88 0.90 0.92 RG 0.4 w 50 697.60 512.00 39.40 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 721.20 Tm (  ENV{SYSTEMD_WANTS}="t1-touchbar-hw.service") Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 711.40 Tm () Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 701.60 Tm (udevadm control --reload && udevadm trigger) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 661.60 Tm (Step 4: User renderer and desktop provider) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 661.60 m 562.0 661.60 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 641.60 Tm (The user-level t1-touchbar.service runs /usr/lib/t1bridge/t1-touchbar. A drop-in override points it at) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 627.60 Tm (the desktop provider helper \(path relative to your home directory\):) Tj ET
+0.995 0.995 0.995 rg 50 558.80 512.00 68.80 re f
+0.88 0.90 0.92 RG 0.4 w 50 558.80 512.00 68.80 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 611.80 Tm (# ~/.config/systemd/user/t1-touchbar.service.d/override.conf) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 602.00 Tm ([Service]) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 592.20 Tm (Environment=T1BRIDGE_DESKTOP_PROVIDER=~/.local/bin/t1-touchbar-desktop-provider) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 582.40 Tm () Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 572.60 Tm (systemctl --user daemon-reload) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 562.80 Tm (systemctl --user restart t1-touchbar.service) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 522.80 Tm (Step 5: Manual recovery binds \(no Alt; Mac keyboard\)) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 522.80 m 562.0 522.80 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 502.80 Tm (Two manual fallbacks were added. Neither runs automatically on sleep/resume; they exist only to) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 488.80 Tm (recover the display or Touch Bar on demand. Alt is avoided because of the Mac keyboard layout.) Tj ET
+0.995 0.995 0.995 rg 50 410.20 512.00 78.60 re f
+0.88 0.90 0.92 RG 0.4 w 50 410.20 512.00 78.60 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 473.00 Tm (-- ~/.config/hypr/conf/keybindings/default.lua) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 463.20 Tm (hl.bind\(mainMod .. " + SHIFT + F",) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 453.40 Tm (  hl.dsp.exec_cmd\("~/.config/hypr/scripts/refresh-display.sh"\),) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 443.60 Tm (  { description = "Refresh display/backlight" }\)) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 433.80 Tm (hl.bind\(mainMod .. " + SHIFT + K",) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 424.00 Tm (  hl.dsp.exec_cmd\("sudo -n ~/.config/hypr/scripts/reload-touchbar.sh"\),) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 414.20 Tm (  { description = "Reload T1 touch bar" }\)) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 390.20 Tm (Super/Command + Shift + F forces DPMS on and restores gmux_backlight if it came back near zero.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 376.20 Tm (Super/Command + Shift + K reloads appletbdrm if /dev/dri/touchbar is missing, then restarts the) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 362.20 Tm (hardware socket/service and the T1 XART storage service. A sudoers NOPASSWD rule is limited to that) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 348.20 Tm (exact script path \(substitute your own username and absolute home path\):) Tj ET
+0.995 0.995 0.995 rg 50 210.80 512.00 137.40 re f
+0.88 0.90 0.92 RG 0.4 w 50 210.80 512.00 137.40 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 332.40 Tm (# /etc/sudoers.d/99-reload-touchbar  \(validate with: visudo -cf <file>\)) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 322.60 Tm (<username> ALL=\(root\) NOPASSWD: /absolute/path/to/home-dir/.config/hypr/scripts/reload-touchbar.sh) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 312.80 Tm () Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 303.00 Tm (# ~/.config/hypr/scripts/reload-touchbar.sh) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 293.20 Tm (if [ ! -e /dev/dri/touchbar ]; then) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 283.40 Tm (  lsmod | grep -q '^appletbdrm' && modprobe -r appletbdrm || true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 273.60 Tm (  sleep 1) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 263.80 Tm (  modprobe appletbdrm || true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 254.00 Tm (  udevadm settle --timeout=3) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 244.20 Tm (fi) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 234.40 Tm (systemctl restart t1-touchbar-hw.socket  || true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 224.60 Tm (systemctl restart t1-touchbar-hw.service || true) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 214.80 Tm (systemctl restart t1-xart-storage@eth0.service || true) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 174.80 Tm (Step 6: Why sleep still kills the Touch Bar) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 174.80 m 562.0 174.80 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 154.80 Tm (ArchWiki documents that T1 config 2 \(host-rendered Touch Bar\) does not survive suspend and that) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 50.00 140.80 Tm (recovery requires a reboot. In testing on this machine:) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 126.80 Tm (- After failed S3 resume, /dev/dri/touchbar disappeared and t1-touchbar-hw.service was inactive with) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 112.80 Tm ('Dependency failed for T1Bridge Touch Bar hardware service' \(dev-dri-touchbar.device missing\).) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 98.80 Tm (- An existing /usr/lib/systemd/system-sleep/t1-touchbar-resume hook restarts t1-touchbar-hw.service) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 84.80 Tm (and the user renderer on post-sleep, but when the T1/PCIe stack fails to come back, restarting) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 70.80 Tm (services cannot restore the hardware.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 56.80 Tm (- Forcing s2idle \(echo s2idle > /sys/power/mem_sleep\) did not fix resume.) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612.00 792.00] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2973 >>
+stream
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 723.00 Tm (- Configuring hibernation \(16 GiB btrfs swapfile, resume= + resume_offset=, resume hook,) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 709.00 Tm (HibernateMode=shutdown, swapfile priority above zram\) gave a working Touch Bar on the resulting) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 695.00 Tm (cold boot, but every wake was a reboot-like cold boot with 'PM: Image not found \(code -22\)' rather) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 681.00 Tm (than a resume.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 667.00 Tm (- Conclusion: the Touch Bar works reliably when the machine never enters the broken sleep/resume) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 653.00 Tm (path. See the companion guide, 'MacBookPro14,3 \(T1\): Lid-Close Lock + Backlight Blank', for the) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 639.00 Tm (lid-close lock + backlight workaround that keeps the Touch Bar alive.) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 609.00 Tm (Verification checklist) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 609.00 m 562.0 609.00 l S
+0.995 0.995 0.995 rg 50 534.20 512.00 68.80 re f
+0.88 0.90 0.92 RG 0.4 w 50 534.20 512.00 68.80 re S
+0 0 0 rg
+BT /F3 7.6 Tf 1 0 0 1 58.00 587.20 Tm (lsusb | grep 05ac:8600                      # Apple iBridge present) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 577.40 Tm (ls -l /dev/dri/touchbar                      # -> card2) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 567.60 Tm (systemctl is-active t1-touchbar-hw.service   # active) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 557.80 Tm (systemctl --user is-active t1-touchbar.service # active) Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 548.00 Tm (lsmod | grep -E 'appletbdrm|t1_cfgsel|apple_t1_ncm') Tj ET
+BT /F3 7.6 Tf 1 0 0 1 58.00 538.20 Tm (journalctl -u t1-touchbar-hw.service -n 50) Tj ET
+0.00 0.00 0.00 rg
+BT /F2 13 Tf 1 0 0 1 50.00 498.20 Tm (Important cautions) Tj ET
+0.75 0.75 0.75 RG 0.6 w 50 498.20 m 562.0 498.20 l S
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 478.20 Tm (- Do not erase Apple's original EFI System Partition. The T1 loads firmware from) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 464.20 Tm (EFI/APPLE/EMBEDDEDOS/combined.memboot at cold boot; without it the T1 can fall into recovery mode) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 450.20 Tm (\(05ac:1281\) and macOS is required to restore it.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 436.20 Tm (- After kernel upgrades, verify DKMS modules were rebuilt for the active LTS kernel \(dkms status\);) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 422.20 Tm (booting a kernel without t1_cfgsel/appletbdrm will leave the Touch Bar dark.) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 56.00 408.20 Tm (- References: ArchWiki MacBookPro14,3 \(T1 config 2 suspend limitation\),) Tj ET
+0.00 0.00 0.00 rg
+BT /F1 10 Tf 1 0 0 1 66.00 394.20 Tm (https://github.com/standardagents/t1bridge/issues/18) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 612.00 792.00] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000309 00000 n 
+0000005967 00000 n 
+0000006120 00000 n 
+0000012052 00000 n 
+0000012205 00000 n 
+0000015230 00000 n 
+0000015383 00000 n 
+0000015453 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R >>
+startxref
+15504
+%%EOF

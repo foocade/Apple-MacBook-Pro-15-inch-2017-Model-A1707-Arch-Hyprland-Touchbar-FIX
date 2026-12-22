@@ -1,0 +1,3 @@
+# Validate with: visudo -cf 99-reload-touchbar.sudoers
+# Replace <username> and <absolute-home> with the real values.
+<username> ALL=(root) NOPASSWD: <absolute-home>/.config/hypr/scripts/reload-touchbar.sh
